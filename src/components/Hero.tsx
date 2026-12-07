@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import heroImage1 from "@/assets/hero-graduation.jpg";
 import heroImage2 from "@/assets/hero-solar-graduates.jpg";
 import heroImage3 from "@/assets/hero-leadership-1.jpeg";
-import heroImage4 from "@/assets/hero-leadership-2.jpg";
+import heroImage4 from "@/assets/hero-leadership-2.jpeg";
 import heroImage5 from "@/assets/short-course.jpeg";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import useEmblaCarousel from "embla-carousel-react";
@@ -21,6 +21,7 @@ interface HeroSlide {
   titleEnd: string;
   description: string;
   contentKey: string;
+  imagePosition?: string;
 }
 
 const defaultSlides: HeroSlide[] = [
@@ -29,7 +30,7 @@ const defaultSlides: HeroSlide[] = [
     image: heroImage1,
     tag: "#Kibra Tvc",
     title: "Apply for",
-    highlight: "September 2026",
+    highlight: "January 2027",
     titleEnd: "Intake",
     description: "Secure Your Spot At Kibra TVC Today. Join A Thriving Community Of Learners.",
     contentKey: "hero_slide_1",
@@ -47,6 +48,7 @@ const defaultSlides: HeroSlide[] = [
   {
     id: 3,
     image: heroImage3,
+    imagePosition: "center top",
     tag: "#Leadership Support",
     title: "Country Leadership",
     highlight: "Supporting Excellence",
@@ -57,6 +59,7 @@ const defaultSlides: HeroSlide[] = [
   {
     id: 4,
     image: heroImage4,
+    imagePosition: "center top",
     tag: "#Community Impact",
     title: "Leaders",
     highlight: "Driving Change",
@@ -138,8 +141,11 @@ export const Hero = () => {
               
               {/* Background Image with Overlay */}
               <div
-                className="absolute inset-0 bg-cover bg-center"
-                style={{ backgroundImage: `url(${slide.image})` }}
+                className="absolute inset-0 bg-cover"
+                style={{
+                  backgroundImage: `url(${slide.image})`,
+                  backgroundPosition: slide.imagePosition || "center",
+                }}
               >
                 <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/50 to-transparent"></div>
               </div>
